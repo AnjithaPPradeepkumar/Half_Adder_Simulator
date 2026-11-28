@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Half Adder Simulator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">HA</div>
+    <div class="brand-text">
+      <h1>Half Adder Simulator</h1>
+      <p>Interactive binary addition</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="top-layout">
+    <section class="simulator panel">
+      <div class="section-heading">
+        <h2>Choose Inputs</h2>
+        <p>Select 0 or 1 for each binary input.</p>
+      </div>
+
+      <div class="input-grid">
+        <div class="input-card">
+          <span class="input-label">Input A</span>
+          <div class="switch-group" role="group" aria-label="Input A">
+            <button class="bit-button selected" data-input="a" data-value="0" aria-pressed="true">0</button>
+            <button class="bit-button" data-input="a" data-value="1" aria-pressed="false">1</button>
+          </div>
+        </div>
+        <div class="input-card">
+          <span class="input-label">Input B</span>
+          <div class="switch-group" role="group" aria-label="Input B">
+            <button class="bit-button selected" data-input="b" data-value="0" aria-pressed="true">0</button>
+            <button class="bit-button" data-input="b" data-value="1" aria-pressed="false">1</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-grid" aria-live="polite">
+        <div class="result-card sum-card">
+          <div class="result-label">SUM</div>
+          <div id="sumOutput" class="result-value">0</div>
+          <span class="formula">A XOR B</span>
+        </div>
+        <div class="result-card carry-card">
+          <div class="result-label">CARRY</div>
+          <div id="carryOutput" class="result-value">0</div>
+          <span class="formula">A AND B</span>
+        </div>
+      </div>
+
+      <div id="calculation" class="calculation">0 + 0 = 0</div>
+      <button id="resetBtn" class="reset-button" type="button">Reset inputs</button>
+    </section>
+    <section class="panel truth-panel">
+      <div class="section-heading row-heading">
+        <div>
+          <h2>Truth Table</h2>
+          <p>All possible combinations of inputs and outputs.</p>
+        </div>
+        <span class="table-badge">4 combinations</span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Input A</th><th>Input B</th><th>Sum</th><th>Carry</th></tr></thead>
+          <tbody id="truthTable"></tbody>
+        </table>
+      </div>
+      <p class="table-note">The highlighted row shows your current inputs.</p>
+    </section>
+    </div>
+
+    <section class="explanation-grid">
+      <article class="info-card">
+        <h3>Sum</h3>
+        <p>Sum is 1 when the two inputs are different. If they are the same, Sum is 0.</p>
+        <div class="formula-box">Sum = A XOR B</div>
+      </article>
+      <article class="info-card">
+        <h3>Carry</h3>
+        <p>Carry is 1 only when both inputs are 1. For all other combinations, it is 0.</p>
+        <div class="formula-box">Carry = A AND B</div>
+      </article>
+    </section>
+
+    <footer>Half Adder Simulator <span>·</span> HTML, CSS &amp; JavaScript</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
